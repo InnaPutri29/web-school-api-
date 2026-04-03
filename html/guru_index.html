@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Guru - SchoolAPI</title>
+    
+    <link rel="icon" type="image/x-icon" href="https://img.icons8.com/clouds/100/graduation-cap.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="../assets/css/style_custom.css">
+
+    <style>
+        .page-link { padding: 6px 12px; background-color: #fff; color: #666; border: 1px solid #dee2e6 !important; margin: 0 2px; font-size: 13px; cursor: pointer; }
+        .page-item.active .page-link { border-color: #1E90FF !important; color: #1E90FF; font-weight: bold; background-color: #f8f9fa; }
+        
+        .col-center { text-align: center; }
+        .col-left { text-align: left; }
+        .table td { vertical-align: middle; white-space: nowrap; }
+    </style>
+</head>
+<body>
+
+    <div id="sidebar-placeholder"></div>
+
+    <div class="main-content">
+        <div id="topbar-placeholder"></div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h5 class="fw-bold mb-0">Daftar Guru</h5>
+            <a href="guru_create.html" class="btn text-white shadow-sm" style="background: linear-gradient(135deg, #FF69B4, #1E90FF); border-radius: 12px; padding: 10px 20px;">
+                <i class="fas fa-plus me-2"></i> Tambah Guru
+            </a>
+        </div>
+
+        <div class="card border-0 shadow-sm p-4" style="border-radius: 25px;">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr class="text-muted small uppercase">
+                            <th class="col-center" width="50">No</th>
+                            <th class="col-left">Nama</th>
+                            <th class="col-center">NIP</th>
+                            <th class="col-center">Gender</th>
+                            <th class="col-center">Email</th>
+                            <th class="col-center">No HP</th>
+                            <th class="col-center" width="150">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dataGuru">
+                        <tr><td colspan="7" class="text-center py-5">Memuat data guru...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="d-flex justify-content-end mt-4 px-2">
+                <nav>
+                    <ul class="pagination pagination-sm mb-0" id="pagination-list"></ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            const API_URL = "http://127.0.0.1:8000/api/guru";
+            const token = localStorage.getItem('jwt_token');
+
+            // 1. LOAD SIDEBAR
+            $("#sidebar-placeholder").load("sidebar.html", function() {
+                $("#nav-guru").addClass("active");
+            });
+
+            // 2. LOAD TOPBAR (DENGAN CALLBACK AGAR BISA DIKLIK)
+            $("#topbar-placeholder").load("topbar.html", function() {
+                // HIDUPKAN ULANG DROPDOWN BOOTSTRAP
+                var dropdownElementList = [].slice.call(document.querySelectorAll('[data-bs-toggle="dropdown"]'))
+                var dropdownList = dropdownElementList.map(function (dropdownToggleEl) {
+                    return new bootstrap.Dropdown(dropdownToggleEl)
+                });
+
+                // ISI DATA PROFIL DI TOPBAR
+                const userName = localStorage.getItem('user_name') || 'Admin';
+                const userEmail = localStorage.getItem('user_email') || 'admin@school.com';
+                
+                $('#userNameDisplay, #dropName').text(userName);
+                $('#dropEmail').text(userEmail);
+                $('#userAvatar').attr('src', `https://ui-avatars.com/api/?name=${userName}&background=1E90FF&color=fff&bold=true`);
+
+                // SET JUDUL TOPBAR KHUSUS HALAMAN INI
+                $('#pageTitle').text("Manajemen Guru");
+                $('#pageSubTitle').text("Kelola data tenaga pendidik sekolah");
+            });
+
+            // 3. FUNGSI AMBIL DATA TABEL
+            function loadData(url = API_URL) {
+                $.ajax({
+                    url: url,
+                    type: 'GET',
+                    headers: { 'Authorization': 'Bearer ' + token },
+                    success: function (res) {
+                        let html = '';
+                        const core = res.data && res.data.data ? res.data.data : (res.data ? res.data : res);
+                        const list = core.items;
+                        const meta = core.meta;
+
+                        if (list && list.length > 0) {
+                            list.forEach((item, i) => {
+                                let no = meta ? (meta.current_page - 1) * meta.per_page + (i + 1) : (i + 1);
+                                let genderIcon = item.gender === 'laki-laki' ? '<i class="fas fa-mars text-primary me-1"></i>' : '<i class="fas fa-venus text-danger me-1"></i>';
+
+                                html += `<tr>
+                                    <td class="col-center">${no}</td>
+                                    <td class="col-left fw-bold text-dark">${item.nama}</td>
+                                    <td class="col-center"><span class="badge bg-light text-dark border px-2 py-1">${item.nip || '-'}</span></td>
+                                    <td class="col-center">${genderIcon}${item.gender}</td>
+                                    <td class="col-center">${item.email}</td>
+                                    <td class="col-center">${item.phone_number || '-'}</td>
+                                    <td class="col-center">
+                                        <button class="btn btn-sm btn-outline-info border-0 btnView me-1" data-id="${item.id}"><i class="fas fa-eye"></i></button>
+                                        <button class="btn btn-sm btn-outline-warning border-0 btnEdit me-1" data-id="${item.id}"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-sm btn-outline-danger border-0 btnDelete" data-id="${item.id}"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>`;
+                            });
+                            if (meta) renderPagination(meta.links);
+                        } else {
+                            html = '<tr><td colspan="7" class="text-center py-5">Data tidak ditemukan.</td></tr>';
+                        }
+                        $('#dataGuru').html(html);
+                    }
+                });
+            }
+
+            // Fungsi Pagination
+            function renderPagination(links) {
+                let paginationHtml = '';
+                links.forEach(link => {
+                    let activeClass = link.active ? 'active' : '';
+                    let disabledClass = !link.url ? 'disabled' : '';
+                    let label = link.label.replace('&laquo; ', '').replace(' &raquo;', '');
+                    if(label.includes('Previous')) label = '<i class="fas fa-chevron-left"></i>';
+                    if(label.includes('Next')) label = '<i class="fas fa-chevron-right"></i>';
+
+                    paginationHtml += `<li class="page-item ${activeClass} ${disabledClass}"><a class="page-link shadow-sm" href="#" data-url="${link.url}">${label}</a></li>`;
+                });
+                $('#pagination-list').html(paginationHtml);
+            }
+
+            // Event Click Pagination
+            $(document).on('click', '.page-link', function(e) {
+                e.preventDefault();
+                let url = $(this).data('url');
+                if (url && !$(this).parent().hasClass('active')) loadData(url);
+            });
+
+            // View, Edit, Delete (Sama seperti sebelumnya)
+            $(document).on('click', '.btnView', function() {
+                localStorage.setItem('viewGuruId', $(this).data('id'));
+                window.location.href = "guru_view.html";
+            });
+
+            $(document).on('click', '.btnEdit', function() {
+                const id = $(this).data('id');
+                $.ajax({
+                    url: API_URL + "/" + id,
+                    type: 'GET',
+                    headers: { 'Authorization': 'Bearer ' + token },
+                    success: function(res) {
+                        localStorage.setItem('editGuruData', JSON.stringify(res.data));
+                        window.location.href = "guru_edit.html";
+                    }
+                });
+            });
+
+            $(document).on('click', '.btnDelete', function() {
+                const id = $(this).data('id');
+                if(confirm("Hapus data guru ini?")) {
+                    $.ajax({
+                        url: API_URL + "/" + id,
+                        type: 'DELETE',
+                        headers: { 'Authorization': 'Bearer ' + token },
+                        success: function() { loadData(); }
+                    });
+                }
+            });
+
+            // 4. LOGOUT (Gunakan Delegated Event karena btnLogout ada di topbar.html)
+            $(document).on('click', '#btnLogout', function (e) {
+                e.preventDefault();
+                localStorage.clear();
+                window.location.href = "login.html";
+            });
+
+            loadData();
+        });
+    </script>
+</body>
+</html>

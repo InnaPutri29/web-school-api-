@@ -1,0 +1,68 @@
+<div class="topbar" style="position: relative; z-index: 1001; background: white; padding: 15px 30px; border-radius: 20px; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03); display: flex; justify-content: space-between; align-items: center; margin-bottom: 35px;">
+    <div class="d-flex justify-content-between align-items-center w-100">
+        <div>
+            <h4 class="mb-0 fw-800 text-dark" id="pageTitle" style="font-weight: 800 !important;">Dashboard</h4>
+            <p class="text-muted small mb-0" id="pageSubTitle">Selamat datang di SchoolAPI</p>
+        </div>
+
+        <div class="dropdown">
+            <div class="profile-dropdown d-flex align-items-center" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false" style="cursor: pointer; user-select: none;">
+                <div class="text-end me-3 d-none d-md-block">
+                    <span id="userNameDisplay" class="text-dark d-block mb-0" style="line-height: 1.2; letter-spacing: 0.5px; font-weight: 800 !important; font-size: 0.95rem;">
+                        User Name
+                    </span>
+                    <small class="text-muted" style="font-size: 0.7rem; font-weight: 500;">Administrator</small>
+                </div>
+                <img src="" id="userAvatar" class="rounded-circle border" width="42" height="42" style="object-fit: cover;">
+                <i class="fas fa-chevron-down ms-2 small text-muted" style="font-size: 0.7rem;"></i>
+            </div>
+
+            <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 p-3" style="border-radius: 22px; min-width: 280px; margin-top: 15px; box-shadow: 0 15px 50px rgba(0,0,0,0.15) !important;">
+                <li class="px-3 py-3 mb-2" style="background: #f8faff; border-radius: 18px;">
+                    <h6 class="mb-1 text-dark" id="dropName" style="font-weight: 800 !important; font-size: 1rem;">Nama Lengkap User</h6>
+                    <small class="text-muted d-block" id="dropEmail" style="font-size: 0.75rem;">email@school.com</small>
+                </li>
+                
+                <li>
+                    <a class="dropdown-item py-2 rounded-3 mb-1" href="dashboard.html" style="border-radius: 12px; font-weight: 600; color: #555;">
+                        <i class="fas fa-home me-2 text-primary" style="width: 25px;"></i> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item py-2 rounded-3 mb-1" href="profile.html" style="border-radius: 12px; font-weight: 600; color: #555;">
+                        <i class="fas fa-user-circle me-2 text-primary" style="width: 25px;"></i> Lihat Profil
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item py-2 rounded-3 mb-1" href="settings.html" style="border-radius: 12px; font-weight: 600; color: #555;">
+                        <i class="fas fa-cog me-2 text-primary" style="width: 25px;"></i> Pengaturan Akun
+                    </a>
+                </li>
+                
+                <li><hr class="dropdown-divider opacity-50 my-2"></li>
+                
+                <li>
+                    <a class="dropdown-item py-2 rounded-3 text-danger" href="#" id="btnLogout" style="border-radius: 12px; font-weight: 700;">
+                        <i class="fas fa-sign-out-alt me-2"></i> Keluar Sistem
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Tambahan agar hover dropdown lebih smooth */
+    .dropdown-item {
+        transition: all 0.2s ease;
+    }
+    .dropdown-item:hover {
+        background-color: #f0f7ff !important;
+        color: #1E90FF !important;
+        transform: translateX(5px);
+    }
+    .dropdown-item.text-danger:hover {
+        background-color: #fff5f5 !important;
+        color: #dc3545 !important;
+    }
+</style>

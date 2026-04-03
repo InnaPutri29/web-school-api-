@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Guru - SchoolAPI</title>
+    
+    <link rel="icon" type="image/x-icon" href="https://img.icons8.com/clouds/100/graduation-cap.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="../assets/css/style_custom.css">
+
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f8fafb; }
+        .main-content { margin-left: 260px; padding: 30px 40px; transition: all 0.3s; }
+
+        /* Style Form Modern */
+        .form-label { font-weight: 700; color: #555; font-size: 0.75rem; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .form-control, .form-select { border-radius: 12px; padding: 12px 15px; border: 1px solid #f1f1f1; background-color: #fcfcfc; transition: 0.3s; }
+        .form-control:focus { border-color: #1E90FF; box-shadow: 0 0 0 0.25rem rgba(30, 144, 255, 0.1); background-color: #fff; }
+        
+        .btn-save { background: linear-gradient(135deg, #FF69B4, #1E90FF); color: white; border: none; border-radius: 12px; padding: 12px 35px; font-weight: 700; transition: 0.3s; }
+        .btn-save:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(30, 144, 255, 0.3); color: white; }
+        
+        .section-divider { height: 2px; background: #f8f9fa; margin: 30px 0; }
+        .card-form { border-radius: 25px; border: none; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03); background: white; }
+
+        @media (max-width: 768px) { .main-content { margin-left: 0; padding: 20px; } }
+    </style>
+</head>
+<body>
+
+    <div id="sidebar-placeholder"></div>
+
+    <div class="main-content">
+        <div id="topbar-placeholder"></div>
+
+        <div class="card card-form p-4">
+            <div class="d-flex align-items-center mb-4">
+                <div class="p-3 rounded-4 me-3 text-white" style="background: linear-gradient(135deg, #FF69B4, #ff9a9e); width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <div>
+                    <h5 class="fw-800 mb-0 text-dark">Formulir Data Guru</h5>
+                    <p class="text-muted small mb-0">Masukkan data tenaga pendidik baru ke sistem</p>
+                </div>
+            </div>
+
+            <form id="formTambah">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Nama Lengkap & Gelar</label>
+                        <input type="text" id="nama" class="form-control" placeholder="Contoh: Inna Putri, S.Kom" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">NIP (Nomor Induk Pegawai)</label>
+                        <input type="text" id="nip" class="form-control" placeholder="Masukkan NIP (Opsional)">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Email Aktif</label>
+                        <input type="email" id="email" class="form-control" placeholder="nama@sekolah.com" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Jenis Kelamin</label>
+                        <select id="gender" class="form-select" required>
+                            <option value="">-- Pilih Gender --</option>
+                            <option value="laki-laki">Laki-laki</option>
+                            <option value="perempuan">Perempuan</option>
+                        </select>
+                    </div>
+
+                    <div class="section-divider"></div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Tempat Lahir</label>
+                        <input type="text" id="tempat_lahir" class="form-control" placeholder="Kota Kelahiran">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Tanggal Lahir</label>
+                        <input type="date" id="tgl_lahir" class="form-control">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Nomor WhatsApp</label>
+                        <input type="text" id="phone_number" class="form-control" placeholder="08xxxxxxxxxx">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Pendidikan Terakhir</label>
+                        <input type="text" id="pendidikan" class="form-control" placeholder="Contoh: S1 Teknik Informatika">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Alamat Lengkap</label>
+                        <textarea id="alamat" class="form-control" rows="1" placeholder="Alamat domisili saat ini..."></textarea>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 mt-4">
+                    <a href="guru_index.html" class="btn btn-light px-4 border" style="border-radius: 12px; font-weight: 700; color: #888;">Batal</a>
+                    <button type="submit" id="btnSimpan" class="btn btn-save">
+                        <i class="fas fa-save me-2"></i> Simpan Data Guru
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            const API_URL = "http://127.0.0.1:8000/api/guru";
+            const token = localStorage.getItem('jwt_token');
+
+            // 1. LOAD SIDEBAR
+            $("#sidebar-placeholder").load("sidebar.html", () => $("#nav-guru").addClass("active"));
+
+            // 2. LOAD TOPBAR (MODULAR CALLBACK)
+            $("#topbar-placeholder").load("topbar.html", function() {
+                // Aktifkan Fitur Dropdown
+                var dropdownElementList = [].slice.call(document.querySelectorAll('[data-bs-toggle="dropdown"]'))
+                var dropdownList = dropdownElementList.map(function (dropdownToggleEl) {
+                    return new bootstrap.Dropdown(dropdownToggleEl)
+                });
+
+                // Isi Data Admin yang sedang Login
+                const adminName = localStorage.getItem('user_name') || 'Admin';
+                const adminEmail = localStorage.getItem('user_email') || 'admin@school.com';
+                $('#userNameDisplay, #dropName').text(adminName);
+                $('#dropEmail').text(adminEmail);
+                $('#userAvatar').attr('src', `https://ui-avatars.com/api/?name=${adminName}&background=1E90FF&color=fff&bold=true`);
+                
+                // Set Judul Halaman di Topbar
+                $('#pageTitle').text("Tambah Guru Baru");
+                $('#pageSubTitle').text("Registrasi tenaga pendidik ke database");
+            });
+
+            // 3. PROSES SIMPAN DATA (AJAX POST)
+            $('#formTambah').submit(function(e) {
+                e.preventDefault();
+                
+                const data = {
+                    nama: $('#nama').val(),
+                    nip: $('#nip').val(),
+                    email: $('#email').val(),
+                    gender: $('#gender').val(),
+                    tempat_lahir: $('#tempat_lahir').val(),
+                    tgl_lahir: $('#tgl_lahir').val(),
+                    phone_number: $('#phone_number').val(),
+                    alamat: $('#alamat').val(),
+                    pendidikan: $('#pendidikan').val()
+                };
+
+                $.ajax({
+                    url: API_URL,
+                    type: "POST",
+                    headers: { 'Authorization': 'Bearer ' + token },
+                    data: data,
+                    beforeSend: function() {
+                        $('#btnSimpan').prop('disabled', true).html('<i class="fas fa-spinner fa-spin me-2"></i> Menyimpan...');
+                    },
+                    success: function() {
+                        alert("Berhasil menyimpan data guru baru!");
+                        window.location.href = "guru_index.html";
+                    },
+                    error: function() {
+                        alert("Gagal menyimpan data. Pastikan Email unik dan koneksi stabil.");
+                        $('#btnSimpan').prop('disabled', false).html('<i class="fas fa-save me-2"></i> Simpan Data Guru');
+                    }
+                });
+            });
+
+            // 4. LOGOUT (Delegated Event)
+            $(document).on('click', '#btnLogout', function (e) {
+                e.preventDefault();
+                localStorage.clear();
+                window.location.href = "login.html";
+            });
+        });
+    </script>
+</body>
+</html>

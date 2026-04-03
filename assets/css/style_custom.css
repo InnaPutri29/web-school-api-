@@ -1,0 +1,62 @@
+/* style_custom.css */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f7f6;
+    margin: 0;
+}
+
+.sidebar {
+    height: 100vh;
+    background: linear-gradient(135deg, #FF69B4, #1E90FF);
+    color: white;
+    position: fixed;
+    top: 0; left: 0; width: 260px;
+    padding-top: 20px;
+    box-shadow: 4px 0 25px rgba(30, 144, 255, 0.25);
+    z-index: 1000;
+}
+
+.sidebar .brand {
+    font-size: 1.8rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 30px;
+    text-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar a {
+    padding: 15px 25px;
+    display: block;
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.05rem;
+    transition: 0.3s;
+    margin: 0 15px 10px 15px;
+    border-radius: 12px;
+}
+
+.sidebar a i { margin-right: 15px; width: 20px; text-align: center; }
+
+.sidebar a:hover, .sidebar a.active {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    transform: translateX(5px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.main-content {
+    margin-left: 260px;
+    padding: 30px 40px;
+}
+
+.topbar {
+    background: white;
+    padding: 15px 30px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
