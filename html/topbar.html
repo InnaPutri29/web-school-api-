@@ -1,0 +1,132 @@
+<div class="topbar shadow-sm">
+    <div class="d-flex justify-content-between align-items-center w-100">
+        <div class="d-flex align-items-center">
+            <button class="btn btn-toggle d-md-none me-3" id="btnToggleSidebar">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="page-header">
+                <h4 class="page-title mb-0" id="pageTitle">Dashboard</h4>
+                <p class="text-muted small mb-0 d-none d-sm-block" id="pageSubTitle">Selamat datang di SchoolAPI</p>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <div class="profile-trigger d-flex align-items-center" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false" style="cursor: pointer;">
+                <div class="text-end me-3 d-none d-md-block">
+                    <span id="userNameDisplay" class="user-name d-block fw-bold text-dark">User Name</span>
+                    <small class="user-role text-muted">Administrator</small>
+                </div>
+                <div class="avatar-wrapper">
+                    <img src="" id="userAvatar" class="rounded-circle border" width="42" height="42" style="object-fit: cover;">
+                </div>
+                <i class="fas fa-chevron-down ms-2 small text-muted d-none d-sm-inline"></i>
+            </div>
+
+            <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 p-3 mt-3" style="border-radius: 15px; min-width: 220px;">
+                <li class="user-info-card mb-3 p-2 bg-light rounded-3">
+                    <h6 class="mb-0 fw-bold text-dark text-truncate" id="dropName">Nama Lengkap User</h6>
+                    <small class="text-muted text-truncate d-block" id="dropEmail">email@school.com</small>
+                </li>
+                
+                <li><a class="dropdown-item rounded-3 py-2" href="dashboard.html"><i class="fas fa-home me-2 text-primary"></i> Dashboard</a></li>
+                <li><a class="dropdown-item rounded-3 py-2" href="profile.html"><i class="fas fa-user-circle me-2 text-primary"></i> Lihat Profil</a></li>
+                <li><hr class="dropdown-divider my-2"></li>
+                <li><a class="dropdown-item rounded-3 py-2 text-danger fw-bold" href="#" id="btnLogout"><i class="fas fa-sign-out-alt me-2"></i> Keluar Sistem</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function() {
+        // --- 1. AMBIL DATA DARI LOCAL STORAGE ---
+        // Pastikan saat login, Inna menyimpan data ini: localStorage.setItem('user_name', ...);
+        const name  = localStorage.getItem('user_name') || 'Inna Putri Meida';
+        const email = localStorage.getItem('user_email') || 'admin@school.com';
+        const role  = localStorage.getItem('user_role') || 'Administrator';
+
+        // --- 2. ISI DATA KE ELEMEN TOPBAR ---
+        $('#userNameDisplay').text(name);
+        $('#dropName').text(name);
+        $('#dropEmail').text(email);
+        $('.user-role').text(role);
+
+        // --- 3. GENERATE AVATAR OTOMATIS (Fix Icon Putih) ---
+        // Jika tidak ada foto, buat inisial nama pakai UI-Avatars
+        const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=1E90FF&color=fff&bold=true`;
+        $('#userAvatar').attr('src', avatarUrl);
+
+        // --- 4. LOGIC TOGGLE SIDEBAR MOBILE ---
+        $('#btnToggleSidebar').on('click', function() {
+            // Sesuaikan selektor ini dengan ID pembungkus sidebar kamu
+            $('#sidebar-wrapper').toggleClass('active'); 
+            $('.sidebar-overlay').toggleClass('active');
+        });
+
+        // --- 5. LOGIC LOGOUT ---
+        $('#btnLogout').on('click', function(e) {
+            e.preventDefault();
+            if(confirm('Apakah Anda yakin ingin keluar dari sistem?')) {
+                localStorage.clear(); // Hapus semua session
+                window.location.href = 'login.html'; // Pindah ke login
+            }
+        });
+
+// --- 6. AUTO JUDUL (DIPERBAIKI) ---
+        const path = window.location.pathname.split("/").pop();
+        
+        if (path.includes('guru_edit')) {
+            $('#pageTitle').text("Edit Data Guru");
+            $('#pageSubTitle').text("Perbarui informasi tenaga pendidik");
+        } else if (path.includes('guru_view')) {
+            $('#pageTitle').text("Detail Data Guru");
+            $('#pageSubTitle').text("Informasi lengkap tenaga pendidik");
+        } else if (path.includes('guru_create')) {
+            $('#pageTitle').text("Tambah Guru Baru");
+            $('#pageSubTitle').text("Input data tenaga pendidik baru");
+        } else if (path.includes('guru_index') || path === 'guru.html') {
+            $('#pageTitle').text("Manajemen Guru");
+            $('#pageSubTitle').text("Kelola daftar tenaga pendidik");
+        } else if (path.includes('siswa')) {
+            $('#pageTitle').text("Manajemen Siswa");
+            $('#pageSubTitle').text("Kelola data peserta didik");
+        } else {
+            $('#pageTitle').text("Dashboard");
+            $('#pageSubTitle').text("Selamat datang di SchoolAPI");
+        }
+
+    });
+</script>
+
+<style>
+    /* Tambahan Style dikit biar makin cakep */
+    .topbar {
+        background: white;
+        padding: 15px 30px;
+        min-height: 75px;
+        display: flex;
+        align-items: center;
+        z-index: 99;
+    }
+    .user-name {
+        font-size: 0.95rem;
+        color: #333;
+    }
+    .user-role {
+        font-size: 0.75rem;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+    .dropdown-item:hover {
+        background-color: #f8f9fa;
+        color: #1E90FF;
+    }
+    .avatar-wrapper img {
+        transition: 0.3s;
+    }
+    .profile-trigger:hover img {
+        transform: scale(1.05);
+        border-color: #1E90FF !important;
+    }
+</style>
