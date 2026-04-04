@@ -12,24 +12,35 @@
     <link rel="stylesheet" href="../assets/css/style_custom.css">
 
     <style>
-        body { font-family: 'Poppins', sans-serif; background-color: #f8fafb; }
-        .main-content { margin-left: 260px; padding: 30px 40px; transition: all 0.3s; }
+        body { font-family: 'Poppins', sans-serif; background-color: #f8fafb; overflow-x: hidden; }
+        
+        .main-content { 
+            margin-left: 260px; 
+            padding: 30px 40px; 
+            transition: all 0.3s ease; 
+            min-height: 100vh;
+        }
         
         .view-card {
             background: white; border-radius: 25px; border: none;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
         }
 
+        /* Foto Profil */
         .avatar-circle {
-            width: 100px; height: 100px; border-radius: 20px;
-            object-fit: cover; border: 3px solid #f0f0f0;
+            width: 110px; height: 110px; border-radius: 25px;
+            object-fit: cover; border: 4px solid #f8f9fa;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-right: 1.5rem;
+            transition: 0.3s;
         }
 
+        /* Item Detail */
         .detail-item {
             padding: 15px; border-radius: 15px; background-color: #fcfcfc;
             border: 1px solid #f1f1f1; height: 100%; transition: 0.3s;
         }
-        .detail-item:hover { border-color: #1E90FF; background-color: #fff; }
+        .detail-item:hover { border-color: #1E90FF; background-color: #fff; transform: translateY(-2px); }
         
         .detail-label {
             font-size: 0.7rem; text-transform: uppercase; font-weight: 700;
@@ -39,8 +50,49 @@
         .detail-value i { width: 25px; color: #1E90FF; margin-right: 10px; font-size: 1rem; }
 
         .btn-action { border-radius: 12px; padding: 10px 25px; font-weight: 600; transition: 0.3s; }
-        
-        @media (max-width: 768px) { .main-content { margin-left: 0; padding: 20px; } }
+
+        /* --- RESPONSIVE OPTIMIZATION --- */
+        @media (max-width: 992px) {
+            .main-content { margin-left: 0; padding: 20px 15px; }
+        }
+
+        @media (max-width: 576px) {
+            /* Membuat Header Profile jadi Center */
+            .profile-header-wrapper {
+                flex-direction: column !important;
+                text-align: center !important;
+                justify-content: center !important;
+            }
+
+            .profile-header-main {
+                flex-direction: column !important;
+                align-items: center !important;
+                width: 100%;
+            }
+
+            .avatar-circle {
+                margin-right: 0 !important;
+                margin-bottom: 15px;
+                width: 120px; height: 120px;
+            }
+
+            .profile-info-text {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            /* Tombol Aksi */
+            .action-buttons {
+                width: 100%;
+                justify-content: center;
+                margin-top: 15px;
+                gap: 10px;
+            }
+            .btn-action { width: 100%; text-align: center; }
+            
+            .view-card { padding: 1.5rem !important; border-radius: 15px; }
+        }
     </style>
 </head>
 <body>
@@ -51,17 +103,20 @@
         <div id="topbar-placeholder"></div>
 
         <div class="view-card p-4 mb-4">
-            <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
-                <div class="d-flex align-items-center">
-                    <img src="" id="det-avatar" class="avatar-circle me-4">
-                    <div>
-                        <h3 class="fw-800 mb-1 text-dark" id="det-nama">-</h3>
-                        <p class="text-muted mb-0" id="det-nip">NIP: -</p>
-                        <span class="badge bg-soft-success text-success border mt-2" style="background-color: #e8fadf;">Terverifikasi</span>
+            <div class="d-flex align-items-center justify-content-between flex-wrap profile-header-wrapper">
+                <div class="d-flex align-items-center profile-header-main">
+                    <img src="" id="det-avatar" class="avatar-circle">
+                    <div class="profile-info-text">
+                        <h3 class="fw-900 mb-1 text-dark" id="det-nama" style="font-weight: 900 !important;">-</h3>
+                        <p class="text-muted mb-2" id="det-nip">NIP: -</p>
+                        <span class="badge border" style="background-color: #e8fadf; color: #28a745; font-weight: 700; padding: 7px 15px; border-radius: 10px; font-size: 0.75rem;">
+                            <i class="fas fa-check-circle me-1"></i> Terverifikasi
+                        </span>
                     </div>
                 </div>
-                <div class="d-flex gap-2">
-                    <a href="guru_index.html" class="btn btn-light btn-action text-muted border">
+                
+                <div class="d-flex gap-2 action-buttons">
+                    <a href="guru_index.html" class="btn btn-light btn-action text-muted border shadow-sm">
                         <i class="fas fa-arrow-left me-2"></i> Kembali
                     </a>
                     <button class="btn btn-primary btn-action shadow-sm btnEditMain" style="background: linear-gradient(135deg, #FF69B4, #1E90FF); border: none;">
@@ -71,17 +126,52 @@
             </div>
         </div>
 
-        <div class="view-card p-4">
-            <h6 class="fw-800 mb-4 text-dark"><i class="fas fa-info-circle me-2 text-primary"></i> Informasi Personel</h6>
+        <div class="view-card p-4 mb-5">
+            <h6 class="fw-800 mb-4 text-dark"><i class="fas fa-id-card me-2 text-primary"></i> Detail Informasi</h6>
             
             <div class="row g-3">
-                <div class="col-md-4"><div class="detail-item"><span class="detail-label">Jenis Kelamin</span><p class="detail-value"><i class="fas fa-venus-mars"></i> <span id="det-gender">-</span></p></div></div>
-                <div class="col-md-4"><div class="detail-item"><span class="detail-label">Email</span><p class="detail-value"><i class="fas fa-envelope"></i> <span id="det-email">-</span></p></div></div>
-                <div class="col-md-4"><div class="detail-item"><span class="detail-label">Nomor Telepon</span><p class="detail-value"><i class="fas fa-phone"></i> <span id="det-phone">-</span></p></div></div>
-                <div class="col-md-4"><div class="detail-item"><span class="detail-label">Tempat, Tgl Lahir</span><p class="detail-value"><i class="fas fa-birthday-cake"></i> <span id="det-ttl">-</span></p></div></div>
-                <div class="col-md-4"><div class="detail-item"><span class="detail-label">Pendidikan</span><p class="detail-value"><i class="fas fa-graduation-cap"></i> <span id="det-pendidikan">-</span></p></div></div>
-                <div class="col-md-4"><div class="detail-item"><span class="detail-label">Username Akun</span><p class="detail-value"><i class="fas fa-user-circle"></i> <span id="det-username">-</span></p></div></div>
-                <div class="col-md-12"><div class="detail-item"><span class="detail-label">Alamat Lengkap</span><p class="detail-value"><i class="fas fa-map-marker-alt"></i> <span id="det-alamat">-</span></p></div></div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="detail-item">
+                        <span class="detail-label">Jenis Kelamin</span>
+                        <p class="detail-value text-capitalize"><i class="fas fa-venus-mars"></i> <span id="det-gender">-</span></p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="detail-item">
+                        <span class="detail-label">Alamat Email</span>
+                        <p class="detail-value"><i class="fas fa-envelope"></i> <span id="det-email">-</span></p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="detail-item">
+                        <span class="detail-label">Nomor WhatsApp</span>
+                        <p class="detail-value"><i class="fas fa-phone"></i> <span id="det-phone">-</span></p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="detail-item">
+                        <span class="detail-label">Tempat, Tgl Lahir</span>
+                        <p class="detail-value"><i class="fas fa-birthday-cake"></i> <span id="det-ttl">-</span></p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="detail-item">
+                        <span class="detail-label">Pendidikan</span>
+                        <p class="detail-value"><i class="fas fa-graduation-cap"></i> <span id="det-pendidikan">-</span></p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="detail-item">
+                        <span class="detail-label">Username Sistem</span>
+                        <p class="detail-value"><i class="fas fa-user-lock"></i> <span id="det-username">-</span></p>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="detail-item">
+                        <span class="detail-label">Alamat Domisili</span>
+                        <p class="detail-value"><i class="fas fa-map-marked-alt"></i> <span id="det-alamat">-</span></p>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -95,39 +185,26 @@
             const token = localStorage.getItem('jwt_token');
             const guruId = localStorage.getItem('viewGuruId');
 
+            if (!guruId) { window.location.href = "guru_index.html"; return; }
+
             // 1. LOAD SIDEBAR
             $("#sidebar-placeholder").load("sidebar.html", () => $("#nav-guru").addClass("active"));
 
-            // 2. LOAD TOPBAR (DENGAN CALLBACK)
+            // 2. LOAD TOPBAR
             $("#topbar-placeholder").load("topbar.html", function() {
-                // Aktifkan Dropdown
-                var dropdownElementList = [].slice.call(document.querySelectorAll('[data-bs-toggle="dropdown"]'))
-                var dropdownList = dropdownElementList.map(function (dropdownToggleEl) {
-                    return new bootstrap.Dropdown(dropdownToggleEl)
-                });
-
-                // Isi Data Admin di Topbar
                 const adminName = localStorage.getItem('user_name') || 'Admin';
-                const adminEmail = localStorage.getItem('user_email') || 'admin@school.com';
                 $('#userNameDisplay, #dropName').text(adminName);
-                $('#dropEmail').text(adminEmail);
                 $('#userAvatar').attr('src', `https://ui-avatars.com/api/?name=${adminName}&background=1E90FF&color=fff&bold=true`);
-                
-                // Judul Halaman
-                $('#pageTitle').text("Detail Data Guru");
-                $('#pageSubTitle').text("Melihat informasi lengkap tenaga pendidik");
+                $('#pageTitle').text("Detail Guru");
             });
 
-            // 3. FETCH DATA DETAIL GURU
-            if (!guruId) { window.location.href = "guru_index.html"; return; }
-
+            // 3. FETCH DATA GURU
             $.ajax({
                 url: API_URL + "/" + guruId,
                 type: 'GET',
                 headers: { 'Authorization': 'Bearer ' + token },
                 success: function (res) {
                     const guru = res.data; 
-                    
                     $('#det-nama').text(guru.nama);
                     $('#det-nip').text("NIP: " + (guru.nip || '-'));
                     $('#det-email').text(guru.email);
@@ -137,8 +214,7 @@
                     $('#det-ttl').text((guru.tempat_lahir || '-') + ", " + (guru.tgl_lahir || '-'));
                     $('#det-alamat').text(guru.alamat || '-');
                     $('#det-username').text(guru.info_akun ? guru.info_akun.username : '-');
-                    
-                    $('#det-avatar').attr('src', 'https://ui-avatars.com/api/?name=' + guru.nama + '&background=1E90FF&color=fff&size=100&bold=true');
+                    $('#det-avatar').attr('src', 'https://ui-avatars.com/api/?name=' + guru.nama + '&background=1E90FF&color=fff&size=128&bold=true');
 
                     $('.btnEditMain').on('click', function() {
                         localStorage.setItem('editGuruData', JSON.stringify(guru));
@@ -147,7 +223,7 @@
                 }
             });
 
-            // 4. LOGOUT (Delegated)
+            // 4. LOGOUT
             $(document).on('click', '#btnLogout', function (e) {
                 e.preventDefault();
                 localStorage.clear();

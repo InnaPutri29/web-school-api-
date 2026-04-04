@@ -1,23 +1,46 @@
-<div class="sidebar">
+<div class="sidebar" id="mainSidebar">
     <div class="brand">
-        <i class="fas fa-graduation-cap"></i> SchoolAPI
+        <div class="d-flex align-items-center justify-content-between w-100">
+            <div class="brand-text">
+                <i class="fas fa-graduation-cap"></i> SchoolAPI
+            </div>
+            <button class="btn d-md-none text-white p-0" id="btnCloseSidebar">
+                <i class="fas fa-times fa-lg"></i>
+            </button>
+        </div>
     </div>
+    
     <a href="index.html" id="nav-dashboard"><i class="fas fa-home"></i> Dashboard</a>
     <a href="guru_index.html" id="nav-guru"><i class="fas fa-chalkboard-teacher"></i> Data Guru</a>
     <a href="siswa.html" id="nav-siswa"><i class="fas fa-user-graduate"></i> Data Siswa</a>
     <a href="mapel.html" id="nav-mapel"><i class="fas fa-book"></i> Data Mapel</a>
     <a href="kelas.html" id="nav-kelas"><i class="fas fa-building"></i> Data Kelas</a>
     <a href="jadwal.html" id="nav-jadwal"><i class="fas fa-calendar-alt"></i> Jadwal</a>
+    
     <hr class="mx-3" style="color: rgba(255,255,255,0.3)">
-    <a href="#" id="btnLogoutSide" class="text-white-50"><i class="fas fa-sign-out-alt"></i> Keluar</a>
+    
+    <a href="#" id="btnLogoutSide" class="text-white-50">
+        <i class="fas fa-sign-out-alt"></i> Keluar
+    </a>
 </div>
 
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
 <script>
-    $('#btnLogoutSide').click(function(e) {
-        e.preventDefault();
-        if(confirm("Apakah anda yakin ingin keluar?")) {
-            localStorage.clear();
-            window.location.href = "login.html";
-        }
+    $(document).ready(function() {
+        // Logout Side
+        $('#btnLogoutSide').click(function(e) {
+            e.preventDefault();
+            if(confirm("Apakah anda yakin ingin keluar?")) {
+                localStorage.clear();
+                window.location.href = "login.html";
+            }
+        });
+
+        // Close Sidebar di Mobile
+        $('#btnCloseSidebar, #sidebarOverlay').click(function() {
+            $('#mainSidebar').removeClass('active');
+            $('#sidebarOverlay').removeClass('active');
+        });
     });
 </script>
